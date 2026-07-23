@@ -10,22 +10,24 @@
 ```
 Marketing Data Hub (Fanziz)
 ├── 00 — Overview & Sync Status
-├── 01 — Dashboards (linked views)
-├── Databases/
-│   ├── Sites
-│   ├── Content Performance
-│   ├── Campaign Tracking
-│   ├── Google Analytics
-│   ├── Google Search Console
-│   ├── Mailchimp
-│   ├── SemRush
-│   ├── YouTube
-│   ├── LinkedIn
-│   ├── Seeking Alpha
-│   ├── Microsoft Clarity
-│   ├── AI Insights          (empty / later)
-│   └── Action Items         (empty / later)
-└── How data flows (1-pager)
+├── 01 — Marketer Home
+├── 02 — Dashboards Hub
+├── Dashboard — LinkedIn / SA / Sync / GSC / GA / Content
+└── Databases/                    ← all raw tables nested here
+    ├── Sites
+    ├── Sync Status
+    ├── Content Performance
+    ├── Campaign Tracking
+    ├── Google Analytics
+    ├── Google Search Console
+    ├── Mailchimp
+    ├── SemRush
+    ├── YouTube
+    ├── LinkedIn
+    ├── Seeking Alpha
+    ├── Microsoft Clarity
+    ├── AI Insights
+    └── Action Items
 ```
 
 ---

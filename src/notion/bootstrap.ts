@@ -289,7 +289,7 @@ async function ensureOverviewPage(
 }
 
 /**
- * Creates all Phase 0 Notion databases under the parent page and seeds demo data.
+ * Creates all Phase 0 Notion databases under a Databases folder page and seeds demo data.
  * Safe to re-run: skips DBs/rows that already exist.
  */
 export async function bootstrapHub(): Promise<NotionIdRegistry> {
@@ -304,17 +304,40 @@ export async function bootstrapHub(): Promise<NotionIdRegistry> {
   const registry: NotionIdRegistry = {
     parentPageId,
     databases: { ...(existing?.databases ?? {}) },
+    databasesPageId: existing?.databasesPageId,
     overviewPageId: existing?.overviewPageId,
     sitesRowId: existing?.sitesRowId,
+    dashboardPages: existing?.dashboardPages,
+    sourceViews: existing?.sourceViews,
+    linkedViews: existing?.linkedViews,
     updatedAt: new Date().toISOString(),
   };
 
-  const existingByTitle = await findChildDatabasesByTitle(notion, parentPageId);
+  // Prefer a Databases folder so sidebar stays: Dashboards + Databases
+  if (!registry.databasesPageId) {
+    const folder = await notion.pages.create({
+      parent: { page_id: parentPageId },
+      properties: {
+        title: { title: [{ text: { content: "Databases" } }] },
+      },
+    });
+    registry.databasesPageId = folder.id;
+    console.log("  + created: Databases folder");
+    await sleep(400);
+  } else {
+    console.log("  · Databases folder exists");
+  }
+
+  const dbParentId = registry.databasesPageId;
+  const existingByTitle = new Map<string, string>([
+    ...(await findChildDatabasesByTitle(notion, parentPageId)),
+    ...(await findChildDatabasesByTitle(notion, dbParentId)),
+  ]);
 
   console.log("Databases:");
   const sitesId = await ensureDatabase(
     notion,
-    parentPageId,
+    dbParentId,
     "sites",
     existingByTitle,
     registry,
@@ -338,7 +361,7 @@ export async function bootstrapHub(): Promise<NotionIdRegistry> {
   ];
 
   for (const [key, props] of withSites) {
-    await ensureDatabase(notion, parentPageId, key, existingByTitle, registry, props);
+    await ensureDatabase(notion, dbParentId, key, existingByTitle, registry, props);
   }
 
   console.log("");
