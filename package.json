@@ -12,7 +12,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "notion:verify": "tsx src/index.ts"
+    "notion:verify": "tsx src/index.ts",
+    "notion:bootstrap": "tsx src/scripts/bootstrap-hub.ts"
   },
   "dependencies": {
     "@notionhq/client": "^2.2.15",

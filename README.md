@@ -14,18 +14,18 @@ Custom Node.js workers that sync marketing data into Notion for [fanziz.com](htt
 
 ## Phase 0 focus
 
-1. Project foundation ← **you are here**
-2. Notion API connection
-3. Create structured databases + demo rows (LinkedIn / Seeking Alpha)
+1. Project foundation ✅
+2. Notion API connection ✅
+3. Create structured databases + demo rows (LinkedIn / SA) ✅
 4. Connect live sources when keys ready (GSC, GA, …)
 
-## Quick start (local)
+## Scripts
 
 ```bash
-cp .env.example .env
+cp .env.example .env   # then add NOTION_TOKEN + NOTION_PARENT_PAGE_ID
 npm install
-npm run build
-npm run dev
+npm run notion:verify     # test Notion token + parent page
+npm run notion:bootstrap  # create DBs + demo seed (safe to re-run)
 ```
 
 ## Docs

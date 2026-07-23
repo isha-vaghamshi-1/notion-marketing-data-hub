@@ -1,6 +1,7 @@
 /**
  * Fanziz Marketing Data Hub — entry point
- * Step 2: verify Notion connection
+ * Default: verify Notion connection (npm run notion:verify)
+ * Bootstrap hub: npm run notion:bootstrap
  */
 import "dotenv/config";
 import process from "node:process";
@@ -29,19 +30,14 @@ async function main() {
 
   try {
     const result = await verifyNotionConnection();
-    console.log("Step 2 OK — Notion connected.");
+    console.log("Notion connected.");
     console.log(`Parent page: ${result.parentTitle}`);
     console.log(`Page ID:     ${result.parentPageId}`);
     console.log("");
-    console.log("Next: Step 3 — create databases + demo rows.");
+    console.log("Hub bootstrap: npm run notion:bootstrap");
   } catch (err) {
-    console.error("Step 2 FAILED — Notion connection error:");
+    console.error("Notion connection error:");
     console.error(err instanceof Error ? err.message : err);
-    console.error("");
-    console.error("Check:");
-    console.error("1) NOTION_TOKEN is correct");
-    console.error("2) Parent page has connection: Fanziz Marketing Data Hub");
-    console.error("3) NOTION_PARENT_PAGE_ID is from that page URL");
     process.exitCode = 1;
   }
 }
