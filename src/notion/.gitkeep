@@ -1,0 +1,12 @@
+/**
+ * Folder map (Step 1)
+ *
+ * src/
+ *   index.ts          — app entry
+ *   config.ts         — env config
+ *   notion/           — Notion API client (Step 2)
+ *   sync/             — per-source sync jobs (later)
+ *   demo/             — seed demo rows LinkedIn/SA (Step 3+)
+ */
+
+export {};
