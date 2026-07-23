@@ -15,11 +15,16 @@
     "notion:verify": "tsx src/index.ts",
     "notion:bootstrap": "tsx src/scripts/bootstrap-hub.ts",
     "notion:dashboards": "tsx src/scripts/setup-dashboards.ts",
-    "notion:reorganize": "tsx src/scripts/reorganize-hub.ts"
+    "notion:reorganize": "tsx src/scripts/reorganize-hub.ts",
+    "sync:google": "tsx src/scripts/sync-google.ts",
+    "sync:gsc": "tsx src/scripts/sync-google.ts gsc",
+    "sync:ga": "tsx src/scripts/sync-google.ts ga"
   },
   "dependencies": {
+    "@google-analytics/data": "^6.1.0",
     "@notionhq/client": "^2.2.15",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "googleapis": "^173.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",

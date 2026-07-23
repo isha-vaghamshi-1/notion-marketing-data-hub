@@ -29,7 +29,12 @@ npm run notion:verify      # test Notion token + parent page
 npm run notion:bootstrap   # create DBs + demo seed (safe to re-run)
 npm run notion:dashboards  # Marketer Home + filtered views
 npm run notion:reorganize  # nest all DBs under Databases/ folder
+npm run sync:google        # GSC + GA4 → Notion (needs Google keys)
+npm run sync:gsc           # Search Console only
+npm run sync:ga            # GA4 only
 ```
+
+Google setup: [docs/google-setup.md](./docs/google-setup.md)
 
 ## Docs
 
