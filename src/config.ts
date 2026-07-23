@@ -4,7 +4,7 @@
 import process from "node:process";
 
 function env(name: string): string {
-  return process.env[name] ?? "";
+  return (process.env[name] ?? "").trim();
 }
 
 export const appConfig = {
